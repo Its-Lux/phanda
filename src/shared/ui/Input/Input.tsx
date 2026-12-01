@@ -15,13 +15,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         id={id}
         aria-invalid={!!error}
         aria-describedby={error && id ? `${id}-error` : undefined}
-        className={`h-10 rounded-md border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 ${
-          error ? 'border-red-500' : 'border-border'
+        className={`h-10 rounded-control border bg-surface px-3 text-sm text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 ${
+          error ? 'border-status-danger' : 'border-input'
         } ${className}`}
         {...rest}
       />
       {error && (
-        <p id={id ? `${id}-error` : undefined} className="text-sm text-red-500">
+        <p id={id ? `${id}-error` : undefined} className="text-sm text-status-danger">
           {error}
         </p>
       )}

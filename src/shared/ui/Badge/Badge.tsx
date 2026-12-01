@@ -1,25 +1,46 @@
 import type { ReactNode } from 'react'
 
-export type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info'
+/**
+ * The design's status colours. The older names still work: `warning` shows
+ * as pending, `info` as confirmed and `default` as a plain neutral tag.
+ */
+export type BadgeVariant =
+  | 'default'
+  | 'pending'
+  | 'confirmed'
+  | 'success'
+  | 'refunded'
+  | 'neutral'
+  | 'danger'
+  | 'warning'
+  | 'info'
 
 interface BadgeProps {
   variant?: BadgeVariant
+  /** The small dot before the label. On by default for status variants. */
+  dot?: boolean
   children: ReactNode
 }
 
 const variantClasses: Record<BadgeVariant, string> = {
-  default: 'bg-surface text-foreground',
-  success: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  warning: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-  danger: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
-  info: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+  default: 'border border-border bg-surface text-foreground',
+  pending: 'bg-status-pending-bg text-status-pending',
+  confirmed: 'bg-status-confirmed-bg text-status-confirmed',
+  success: 'bg-status-success-bg text-status-success',
+  refunded: 'bg-status-refunded-bg text-status-refunded',
+  neutral: 'bg-status-neutral-bg text-status-neutral',
+  danger: 'bg-status-danger-bg text-status-danger',
+  warning: 'bg-status-pending-bg text-status-pending',
+  info: 'bg-status-confirmed-bg text-status-confirmed',
 }
 
-export function Badge({ variant = 'default', children }: BadgeProps) {
+export function Badge({ variant = 'default', dot, children }: BadgeProps) {
+  const showDot = dot ?? variant !== 'default'
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${variantClasses[variant]}`}
+      className={`inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[12.5px] font-semibold ${variantClasses[variant]}`}
     >
+      {showDot && <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />}
       {children}
     </span>
   )

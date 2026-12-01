@@ -21,10 +21,10 @@ export function TabsTab({ value, children, disabled }: TabsTabProps) {
       tabIndex={selected ? 0 : -1}
       disabled={disabled}
       onClick={() => setValue(value)}
-      className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`-mb-px border-b-2 px-3 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
         selected
-          ? 'border-accent text-foreground'
-          : 'border-transparent text-muted-foreground hover:text-foreground'
+          ? 'border-accent font-semibold text-foreground'
+          : 'border-transparent font-medium text-muted-foreground hover:text-foreground'
       }`}
     >
       {children}

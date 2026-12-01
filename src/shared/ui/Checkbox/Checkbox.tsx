@@ -14,7 +14,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         ref={ref}
         type="checkbox"
         id={id}
-        className={`h-4 w-4 rounded border-border text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+        // accent-color is what tints a native checkbox; text colour does not
+        className={`size-4 rounded border-input accent-accent disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
         {...rest}
       />
       {label}

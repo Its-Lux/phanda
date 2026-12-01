@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BottomNavBar, DrawerNavbar, IslandNavbar } from './navbar-variants'
+import { BottomNavBar, DrawerNavbar, ClassicTopBar } from './navbar-variants'
 import type { NavItem } from './NavBar'
 
 export type MobileNavVariant = 'drawer' | 'bottom'
@@ -22,7 +22,7 @@ export function ResponsiveNavbar({
   return (
     <>
       <div className="hidden md:block">
-        <IslandNavbar brand={brand} items={items} actions={actions} onNavigate={onNavigate} />
+        <ClassicTopBar brand={brand} items={items} actions={actions} onNavigate={onNavigate} />
       </div>
       <div className="contents md:hidden">
         {mobileVariant === 'bottom' ? (

@@ -39,7 +39,7 @@ export function RadioGroup({
       aria-describedby={error ? errorId : undefined}
       className="flex flex-col gap-2"
     >
-      <legend className="mb-1 text-sm font-medium text-foreground">{legend}</legend>
+      <legend className="mb-1 text-sm font-semibold text-foreground">{legend}</legend>
       <div
         className={orientation === 'horizontal' ? 'flex flex-wrap gap-4' : 'flex flex-col gap-2'}
       >
@@ -56,7 +56,7 @@ export function RadioGroup({
         ))}
       </div>
       {error && (
-        <p id={errorId} className="text-sm text-red-500">
+        <p id={errorId} className="text-sm text-status-danger">
           {error}
         </p>
       )}

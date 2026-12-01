@@ -6,6 +6,20 @@ import tseslint from 'typescript-eslint'
 import prettier from 'eslint-config-prettier'
 import boundaries from 'eslint-plugin-boundaries'
 
+// Import rules for the data layer, shared by the blocks below.
+// - supabase-js only in the client module and feature api/ folders, so
+//   components and hooks never talk to the database directly.
+// - The generated database.ts only in its overrides file, so the rest of
+//   the app always gets the corrected types.
+const supabaseImport = {
+  name: '@supabase/supabase-js',
+  message: "Import { supabase, unwrap } from '@/shared/lib/supabase' and call it from a feature api/ folder.",
+}
+const generatedTypesImport = {
+  group: ['@/shared/types/database', '**/shared/types/database'],
+  message: "Import from '@/shared/types/database.overrides', which applies the type corrections.",
+}
+
 export default tseslint.config(
   { ignores: ['dist', 'public/mockServiceWorker.js'] },
   {
@@ -35,6 +49,10 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      'no-restricted-imports': [
+        'error',
+        { paths: [supabaseImport], patterns: [generatedTypesImport] },
+      ],
       'boundaries/dependencies': [
         'error',
         {
@@ -67,6 +85,21 @@ export default tseslint.config(
           ],
         },
       ],
+    },
+  },
+  {
+    // The client module, the auth provider and feature api/ folders may use
+    // supabase-js directly (for the client and for its types).
+    files: ['src/shared/lib/supabase/**', 'src/shared/lib/auth/**', 'src/features/*/api/**'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [generatedTypesImport] }],
+    },
+  },
+  {
+    // The overrides file is the one place that reads the generated types.
+    files: ['src/shared/types/database.overrides.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [supabaseImport] }],
     },
   },
   prettier,

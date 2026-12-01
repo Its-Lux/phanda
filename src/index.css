@@ -1,26 +1,195 @@
+/*
+ * Phanda design tokens, from the hi-fi design "01 Shell, dashboard, orders".
+ * Every colour, font, radius and shadow lives here. Components use the
+ * generated Tailwind utilities (bg-surface, text-muted, rounded-card,
+ * shadow-card ...) and never hard-code values, so a token change restyles
+ * the whole app.
+ */
+
+/* Fonts are self-hosted (bundled by Vite): no request to Google, and they
+   keep working offline once the PWA is installed. Latin subsets only. */
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource/dm-serif-display/latin-400.css';
+
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #0f172a;
-  --color-muted: #64748b;
-  --color-muted-foreground: #94a3b8;
-  --color-border: #e2e8f0;
-  --color-surface: #f8fafc;
-  --color-accent: #2563eb;
+  /* Type: Figtree for interface text, tables and money; DM Serif Display
+     for headings only. */
+  --font-sans: 'Figtree Variable', Figtree, ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+
+  /* Surfaces */
+  --color-background: #f8f3ec; /* cream: page */
+  --color-surface: #fffdfa; /* cards, inputs, active nav item */
+  --color-sand: #f3ece2; /* sidebar, wells */
+  --color-well: #efe7db; /* table headers, pressed and selected wells */
+
+  /* Ink */
+  --color-foreground: #2a211c;
+  --color-foreground-soft: #3d332d; /* nav items */
+  --color-muted: #5e524a; /* secondary text */
+  /* Tertiary text and labels. The design's #82756B is 3.8:1 on sand, below
+     the AA minimum of 4.5:1, so this is darkened just enough to pass on
+     every background here. */
+  --color-muted-foreground: #73665d;
+
+  /* Lines */
+  --color-border: #e6dccd; /* card and divider lines (decorative) */
+  --color-border-strong: #d5c7b3; /* secondary button outline */
+  /* Input outlines must reach 3:1 against their background (WCAG 1.4.11);
+     #D5C7B3 is only 1.6:1, so form fields use this instead. */
+  --color-input: #978a7c;
+  --color-border-dashed: #c9bba6; /* blocked action outline */
+
+  /* Admin accent: teal. Used for the top bar, primary buttons, links and
+     selection. It never changes per store. */
+  --color-accent: #0f6b6b;
+  --color-accent-hover: #0b5555;
+  --color-accent-subtle: #e4f0ed;
   --color-accent-foreground: #ffffff;
+  --color-accent-foreground-muted: #cfe5e0; /* secondary text on the top bar */
+  --color-ring: #0f6b6b;
+
+  /* Status pairs: text colour + background. They stay the same in every
+     store, whatever its accent. Each pair is at least 5.2:1. */
+  --color-status-pending: #8a5a00;
+  --color-status-pending-bg: #fbefd9;
+  --color-status-confirmed: #2f5d8a;
+  --color-status-confirmed-bg: #e6eef5;
+  --color-status-success: #2e6b3a; /* fulfilled, paid */
+  --color-status-success-bg: #e4efe0;
+  --color-status-refunded: #6b3f86;
+  --color-status-refunded-bg: #efe6f3;
+  --color-status-neutral: #5e524a; /* cancelled */
+  --color-status-neutral-bg: #efe8df;
+  --color-status-danger: #a3302a; /* unpaid, expired, errors */
+  --color-status-danger-bg: #f8e3df;
+  --color-status-warning: #c98a1b; /* icons only: 3.1:1, too light for text */
+
+  /* Radius: 10 controls, 14 cards, 18 frames */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-frame: 18px;
+
+  /* Shadows: warm and low */
+  --shadow-card: 0 1px 2px rgb(74 52 30 / 0.05), 0 6px 20px rgb(74 52 30 / 0.05);
+  --shadow-raised: 0 1px 2px rgb(74 52 30 / 0.06), 0 12px 40px rgb(74 52 30 / 0.08);
+  --shadow-overlay: 0 12px 40px rgb(74 52 30 / 0.18);
+  --shadow-drawer: -12px 0 40px rgb(42 33 28 / 0.18);
+  --shadow-nav-active: 0 1px 2px rgb(74 52 30 / 0.1);
 }
 
+/*
+ * The store's own accent, set at runtime on the storefront (and the store
+ * avatar) with style={{ '--store-accent': ..., '--store-accent-foreground': ... }}.
+ * The foreground is chosen in code by contrast, so text on the accent always
+ * passes AA. Defaults to berry with white text (7.3:1).
+ */
+@theme inline {
+  --color-store: var(--store-accent);
+  --color-store-foreground: var(--store-accent-foreground);
+}
+
+:root {
+  --store-accent: #8a3b5c;
+  --store-accent-foreground: #ffffff;
+  color-scheme: light;
+}
+
+/*
+ * Dark theme: PROVISIONAL. The hi-fi design has no dark version, so these
+ * are derived from the light palette and contrast-checked (all text pairs
+ * pass AA). Replace them when a dark design exists.
+ */
 .dark {
-  --color-background: #0f172a;
-  --color-foreground: #f1f5f9;
-  --color-muted: #1e293b;
-  --color-muted-foreground: #94a3b8;
-  --color-border: #1e293b;
-  --color-surface: #1e293b;
-  --color-accent: #3b82f6;
-  --color-accent-foreground: #f8fafc;
+  color-scheme: dark;
+  --color-background: #1c1714;
+  --color-surface: #251f1b;
+  --color-sand: #2e2722;
+  --color-well: #342c26;
+  --color-foreground: #f3ece2;
+  --color-foreground-soft: #e6dccd;
+  --color-muted: #d5c7b3;
+  --color-muted-foreground: #a89a8c;
+  --color-border: #3d332d;
+  --color-border-strong: #4a3f37;
+  --color-input: #7d6f63;
+  --color-border-dashed: #5e524a;
+  --color-accent: #5fb3a8;
+  --color-accent-hover: #7cc4ba;
+  --color-accent-subtle: #173a37;
+  --color-accent-foreground: #10201e;
+  --color-accent-foreground-muted: #1f3d39;
+  --color-ring: #5fb3a8;
+  --color-status-pending: #f2c46b;
+  --color-status-pending-bg: #3a2c12;
+  --color-status-confirmed: #9bbfe3;
+  --color-status-confirmed-bg: #1e2c3a;
+  --color-status-success: #9acb99;
+  --color-status-success-bg: #1f3021;
+  --color-status-refunded: #c9a6de;
+  --color-status-refunded-bg: #2f2338;
+  --color-status-neutral: #c9bba6;
+  --color-status-neutral-bg: #332b25;
+  --color-status-danger: #f0a69b;
+  --color-status-danger-bg: #3d1f1b;
+  --color-status-warning: #e0a526;
+}
+
+@layer base {
+  /* Figtree 15 / 1.5 for interface text */
+  body {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* A visible keyboard focus everywhere; components may refine it */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Money is always Figtree with tabular figures, so columns line up.
+   Pair with text-right in tables. */
+@utility money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Small uppercase section labels, as in the sidebar group headings */
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
 }
 
 /*

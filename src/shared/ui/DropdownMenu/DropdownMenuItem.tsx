@@ -27,8 +27,8 @@ export function DropdownMenuItem({
         onSelect()
         close({ restoreFocus: true })
       }}
-      className={`block w-full px-3 py-2 text-left text-sm transition-colors hover:bg-surface focus-visible:bg-surface focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
-        destructive ? 'text-red-600 dark:text-red-400' : 'text-foreground'
+      className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-sand focus-visible:bg-sand focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 ${
+        destructive ? 'text-status-danger' : 'text-foreground'
       }`}
     >
       {children}

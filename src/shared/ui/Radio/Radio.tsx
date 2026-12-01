@@ -14,7 +14,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         ref={ref}
         type="radio"
         id={id}
-        className={`h-4 w-4 border-border text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+        // accent-color is what tints a native radio; text colour does not
+        className={`size-4 border-input accent-accent disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
         {...rest}
       />
       {label}

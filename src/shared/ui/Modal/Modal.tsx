@@ -62,26 +62,26 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }: M
         if (event.target === event.currentTarget) onClose()
       }}
       // m-auto is needed because Tailwind's reset removes the dialog's margin.
-      className={`m-auto w-full ${sizeClasses[size]} rounded-lg border border-border bg-background p-0 text-foreground backdrop:bg-black/40`}
+      className={`m-auto w-[calc(100%-2rem)] ${sizeClasses[size]} rounded-frame border border-border bg-surface p-0 text-foreground shadow-overlay backdrop:bg-[rgb(42_33_28/0.32)]`}
     >
       {open && (
         <div className="flex max-h-[85vh] flex-col">
-          <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3">
-            <h2 id={titleId} className="text-base font-semibold text-foreground">
+          <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
+            <h2 id={titleId} className="font-display text-xl text-foreground">
               {title}
             </h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded-control p-1.5 text-muted-foreground transition-colors hover:bg-sand hover:text-foreground"
             >
               <FaTimes className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
-          <div className="overflow-y-auto px-4 py-4">{children}</div>
+          <div className="overflow-y-auto px-5 py-4">{children}</div>
           {footer && (
-            <div className="flex justify-end gap-2 border-t border-border px-4 py-3">{footer}</div>
+            <div className="flex justify-end gap-2 border-t border-border px-5 py-4">{footer}</div>
           )}
         </div>
       )}

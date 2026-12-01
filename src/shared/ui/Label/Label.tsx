@@ -6,9 +6,13 @@ interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
 
 export function Label({ required, children, className = '', ...rest }: LabelProps) {
   return (
-    <label className={`text-sm font-medium text-foreground ${className}`} {...rest}>
+    <label className={`text-sm font-semibold text-foreground ${className}`} {...rest}>
       {children}
-      {required && <span className="ml-0.5 text-red-500">*</span>}
+      {required && (
+        <span className="ml-0.5 text-status-danger" aria-hidden="true">
+          *
+        </span>
+      )}
     </label>
   )
 }
