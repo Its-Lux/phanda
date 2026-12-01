@@ -1,4 +1,4 @@
-import { forwardRef, type SelectHTMLAttributes } from 'react'
+import { forwardRef, useId, type SelectHTMLAttributes } from 'react'
 
 export interface SelectOption {
   label: string
@@ -15,14 +15,20 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   { options, error, placeholder, className = '', id, ...rest },
   ref,
 ) {
+  // The error needs an id so the select can point at it, even when the
+  // caller didn't pass one.
+  const fallbackId = useId()
+  const errorId = `${id ?? fallbackId}-error`
+
   return (
     <div className="flex flex-col gap-1">
       <select
         ref={ref}
         id={id}
         aria-invalid={!!error}
-        className={`h-10 rounded-md border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50 ${
-          error ? 'border-red-500' : 'border-border'
+        aria-describedby={error ? errorId : undefined}
+        className={`h-10 rounded-control border bg-surface px-3 text-sm text-foreground disabled:cursor-not-allowed disabled:opacity-50 ${
+          error ? 'border-status-danger' : 'border-input'
         } ${className}`}
         {...rest}
       >
@@ -37,7 +43,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           </option>
         ))}
       </select>
-      {error && <p className="text-sm text-red-500">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-status-danger">
+          {error}
+        </p>
+      )}
     </div>
   )
 })

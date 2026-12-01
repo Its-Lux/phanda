@@ -1,11 +1,20 @@
 import { FaMoon, FaSun } from 'react-icons/fa'
 import { useTheme } from '@/shared/lib'
 
+export type ThemeToggleTone = 'default' | 'onAccent'
+
 interface ThemeToggleProps {
+  /** onAccent: for coloured bars such as the staff top bar. */
+  tone?: ThemeToggleTone
   className?: string
 }
 
-export function ThemeToggle({ className = '' }: ThemeToggleProps) {
+const toneClasses: Record<ThemeToggleTone, string> = {
+  default: 'hover:bg-sand',
+  onAccent: 'text-accent-foreground hover:bg-white/15',
+}
+
+export function ThemeToggle({ tone = 'default', className = '' }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme()
   const isDark = theme === 'dark'
 
@@ -14,12 +23,12 @@ export function ThemeToggle({ className = '' }: ThemeToggleProps) {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className={`rounded-full p-2 transition-colors hover:bg-surface/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+      className={`rounded-full p-2 transition-colors ${toneClasses[tone]} ${className}`}
     >
       {isDark ? (
-        <FaSun className="h-4 w-4" aria-hidden="true" />
+        <FaSun className="size-4" aria-hidden="true" />
       ) : (
-        <FaMoon className="h-4 w-4" aria-hidden="true" />
+        <FaMoon className="size-4" aria-hidden="true" />
       )}
     </button>
   )

@@ -9,6 +9,11 @@ declare module '@tanstack/react-router' {
      * no footer, no page scroll. Used by full-screen map pages.
      */
     fullBleed?: boolean
+    /**
+     * The route brings its own shell (for example the staff area), so the
+     * public navbar and footer are not rendered around it.
+     */
+    ownShell?: boolean
   }
 }
 

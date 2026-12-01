@@ -25,5 +25,4 @@ export { ThemeToggle } from './ThemeToggle'
 export { Modal, type ModalSize } from './Modal'
 export { Radio, RadioGroup, type RadioOption } from './Radio'
 export { DropdownMenu } from './DropdownMenu'
-
-export * from './map'
+export { Avatar, type AvatarTone, type AvatarShape } from './Avatar'

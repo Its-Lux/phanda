@@ -15,6 +15,15 @@ interface DropdownMenuRootProps {
   label: ReactNode
   children: ReactNode
   align?: 'start' | 'end'
+  /**
+   * Replaces the default outline Button with a plain button carrying these
+   * classes, for triggers on coloured surfaces such as the staff top bar.
+   */
+  triggerClassName?: string
+  /** Needed when the trigger shows only an icon or an avatar. */
+  triggerLabel?: string
+  /** Extra classes for the menu panel, for example a wider min-width. */
+  menuClassName?: string
 }
 
 const getEnabledItems = (menu: HTMLElement | null): HTMLElement[] =>
@@ -29,7 +38,14 @@ const getEnabledItems = (menu: HTMLElement | null): HTMLElement[] =>
  * The menu is positioned below the trigger with no collision detection, so near
  * a screen edge use align="end" or move it to a layout with more room.
  */
-export function DropdownMenuRoot({ label, children, align = 'start' }: DropdownMenuRootProps) {
+export function DropdownMenuRoot({
+  label,
+  children,
+  align = 'start',
+  triggerClassName,
+  triggerLabel,
+  menuClassName = '',
+}: DropdownMenuRootProps) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -99,23 +115,31 @@ export function DropdownMenuRoot({ label, children, align = 'start' }: DropdownM
     }
   }
 
+  const triggerProps = {
+    ref: triggerRef,
+    id: triggerId,
+    'aria-haspopup': 'menu' as const,
+    'aria-expanded': open,
+    'aria-controls': open ? menuId : undefined,
+    'aria-label': triggerLabel,
+    onClick: () => {
+      startAt.current = 'first'
+      setOpen((current) => !current)
+    },
+    onKeyDown: handleTriggerKeyDown,
+  }
+
   return (
     <div ref={containerRef} className="relative inline-block">
-      <Button
-        ref={triggerRef}
-        id={triggerId}
-        variant="outline"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        onClick={() => {
-          startAt.current = 'first'
-          setOpen((current) => !current)
-        }}
-        onKeyDown={handleTriggerKeyDown}
-      >
-        {label}
-      </Button>
+      {triggerClassName ? (
+        <button type="button" {...triggerProps} className={triggerClassName}>
+          {label}
+        </button>
+      ) : (
+        <Button variant="outline" {...triggerProps}>
+          {label}
+        </Button>
+      )}
       {open && (
         <div
           ref={menuRef}
@@ -123,9 +147,9 @@ export function DropdownMenuRoot({ label, children, align = 'start' }: DropdownM
           role="menu"
           aria-labelledby={triggerId}
           onKeyDown={handleMenuKeyDown}
-          className={`absolute z-20 mt-1 min-w-[10rem] rounded-md border border-border bg-background py-1 shadow-md ${
+          className={`absolute z-40 mt-1.5 min-w-[10rem] overflow-hidden rounded-control border border-border bg-surface py-1 text-foreground shadow-overlay ${
             align === 'end' ? 'right-0' : 'left-0'
-          }`}
+          } ${menuClassName}`}
         >
           <DropdownMenuContext.Provider value={{ close }}>{children}</DropdownMenuContext.Provider>
         </div>
